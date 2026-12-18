@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WORMHOLE // Storefront Starter</title>
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #13151c;
+      --surface-2: #1b1e28;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #7c3aed;
+      --accent-2: #22d3ee;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Announcement bar */
+    .announcement {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #07080c;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 8px 12px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 12, 16, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      font-size: 1.1rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .search-wrap {
+      flex: 1;
+      max-width: 420px;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn.primary {
+      background: var(--text);
+      color: var(--bg);
+      border-color: transparent;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 28px auto 12px;
+      padding: 0 20px;
+    }
+    .hero-card {
+      background: radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.35), transparent 55%),
+                  radial-gradient(circle at 85% 30%, rgba(34, 211, 238, 0.22), transparent 50%),
+                  var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 44px 28px;
+      display: grid;
+      gap: 14px;
+    }
+    .tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+    h1 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.1; }
+    .hero p { color: var(--muted); max-width: 58ch; }
+
+    /* Filters */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .chip.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: transparent;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .thumb {
+      aspect-ratio: 4 / 3;
+      background: var(--surface-2);
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.22);
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .meta { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; }
+    .title { font-weight: 700; font-size: 1rem; }
+    .price-row {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+    }
+    .price { font-weight: 800; }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(420px, 100%);
+      background: var(--surface);
+      height: 100%;
+      border-left: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .cart-items {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .qty-controls { display: flex; gap: 6px; align-items: center; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">DROP BARU MINGGU INI — GANTI TEKS & PRODUK DI ARRAY PRODUCTS</div>
+
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">WORMHOLE</a>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Cari produk..." />
+      </div>
+      <button class="btn primary" id="openCartBtn">Keranjang (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <span class="tag">GITHUB PAGES STARTER</span>
+      <h1>Koleksi Terkurasi, Siap Kamu Kustomisasi.</h1>
+      <p>Template toko online statis dengan filter kategori, pencarian, dan keranjang belanja tersimpan di browser. Cocok untuk katalog awal sebelum dihubungkan ke backend/checkout.</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+        <a class="btn primary" href="#catalog" style="text-decoration:none;">Lihat Katalog</a>
+        <button class="btn" id="resetDemoBtn">Reset Keranjang</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="catalog">
+    <div class="filters" id="categoryFilters"></div>
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <div class="drawer-backdrop" id="cartDrawer">
+    <aside class="drawer">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Keranjang</h2>
+        <button class="btn" id="closeCartBtn">Tutup</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div style="border-top:1px solid var(--border); padding-top:14px; display:grid; gap:10px;">
+        <div style="display:flex; justify-content:space-between; font-weight:800;">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">Rp0</span>
+        </div>
+        <button class="btn primary" id="checkoutBtn">Checkout via WhatsApp</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <p>© <span id="year"></span> Nama Brand Kamu — Hosted on GitHub Pages</p>
+  </footer>
+
+  <script>
+    // GANTI DATA PRODUK DI SINI (bisa tambah field image: 'assets/item1.jpg')
+    const PRODUCTS = [
+      { id: 1, name: "Nebula Oversized Tee", category: "Apparel", price: 189000, image: "" },
+      { id: 2, name: "Event Horizon Hoodie", category: "Apparel", price: 399000, image: "" },
+      { id: 3, name: "Singularity Cap", category: "Accessories", price: 129000, image: "" },
+      { id: 4, name: "Void Sling Bag", category: "Bags", price: 279000, image: "" },
+      { id: 5, name: "Pulse Deskmat XL", category: "Gear", price: 165000, image: "" },
+      { id: 6, name: "Orbit Sticker Pack", category: "Accessories", price: 45000, image: "" }
+    ];
+
+    const WHATSAPP_NUMBER = "6281234567890"; // Ganti dengan nomor WA kamu
+    const STORAGE_KEY = "wormhole_starter_cart_v1";
+
+    let activeCategory = "All";
+    let searchQuery = "";
+    let cart = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    const formatIDR = (num) =>
+      new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(num);
+
+    function saveCart() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+      renderCart();
+    }
+
+    function renderFilters() {
+      const categories = ["All", ...new Set(PRODUCTS.map(p => p.category))];
+      const el = document.getElementById("categoryFilters");
+      el.innerHTML = categories.map(cat => `
+        <button class="chip ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>
+      `).join("");
+
+      el.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderFilters();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchQuery = p.name.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchQuery;
+      });
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="card">
+          <div class="thumb">
+            ${p.image
+              ? `<img src="${p.image}" alt="${p.name}" />`
+              : `<span>${p.name.slice(0, 2).toUpperCase()}</span>`}
+          </div>
+          <div class="card-body">
+            <span class="meta">${p.category}</span>
+            <h3 class="title">${p.name}</h3>
+            <div class="price-row">
+              <span class="price">${formatIDR(p.price)}</span>
+              <button class="btn" onclick="addToCart(${p.id})">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+      `).join("") || `<p style="color:var(--muted);">Produk tidak ditemukan.</p>`;
+    }
+
+    window.addToCart = function(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      saveCart();
+    };
+
+    window.updateQty = function(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      saveCart();
+    };
+
+    function renderCart() {
+      const itemsEl = document.getElementById("cartItems");
+      const countEl = document.getElementById("cartCount");
+      const subtotalEl = document.getElementById("cartSubtotal");
+
+      const entries = Object.entries(cart);
+      let totalQty = 0;
+      let subtotal = 0;
+
+      if (!entries.length) {
+        itemsEl.innerHTML = `<p style="color:var(--muted);">Keranjang masih kosong.</p>`;
+      } else {
+        itemsEl.innerHTML = entries.map(([id, qty]) => {
+          const p = PRODUCTS.find(item => item.id === Number(id));
+          if (!p) return "";
+          totalQty += qty;
+          subtotal += p.price * qty;
+          return `
+            <div class="cart-item">
+              <div>
+                <div style="font-weight:700;">${p.name}</div>
+                <div style="font-size:0.85rem; color:var(--muted);">${formatIDR(p.price)}</div>
+              </div>
+              <div class="qty-controls">
+                <button class="btn" onclick="updateQty(${p.id}, -1)">-</button>
+                <span>${qty}</span>
+                <button class="btn" onclick="updateQty(${p.id}, 1)">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      countEl.textContent = totalQty;
+      subtotalEl.textContent = formatIDR(subtotal);
+    }
+
+    // Events
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    const drawer = document.getElementById("cartDrawer");
+    document.getElementById("openCartBtn").addEventListener("click", () => drawer.classList.add("open"));
+    document.getElementById("closeCartBtn").addEventListener("click", () => drawer.classList.remove("open"));
+    drawer.addEventListener("click", (e) => { if (e.target === drawer) drawer.classList.remove("open"); });
+
+    document.getElementById("resetDemoBtn").addEventListener("click", () => {
+      cart = {};
+      saveCart();
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      const entries = Object.entries(cart);
+      if (!entries.length) return alert("Keranjang masih kosong.");
+      const lines = entries.map(([id, qty]) => {
+        const p = PRODUCTS.find(item => item.id === Number(id));
+        return `- ${p.name} x${qty} (${formatIDR(p.price * qty)})`;
+      });
+      const text = encodeURIComponent(`Halo, saya mau pesan:\n${lines.join("\n")}`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderFilters();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
